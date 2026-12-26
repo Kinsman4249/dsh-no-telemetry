@@ -1,0 +1,11 @@
+# Changelog
+
+## [Unreleased]
+
+## [0.1.0-local.1] - 2026-12-25
+
+### Added
+
+- Created the Kinsman4249 fork at upstream commit `5e77b4c`, package version
+  0.1.0.
+- Added the custom `verify/verify-web.mjs` verification script.

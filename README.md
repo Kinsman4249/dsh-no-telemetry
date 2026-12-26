@@ -92,3 +92,28 @@ Remove it in **Plugins**, then restart. This restores the shipped behavior, **in
 ## License
 
 MIT
+
+## Local fork
+
+This repo is the Kinsman4249 fork of `ScarletKc/dsh-no-telemetry`. `origin` is
+the fork and `upstream` is the base repo. The fork is pinned at upstream commit
+`5e77b4c`, package version 0.1.0.
+
+Local change: `verify/verify-web.mjs` is the custom verifier that boots a DSH
+CLI instead of the Electron Desktop binary. Run it after installing the plugin
+in the live profile:
+
+```bash
+cd ~/github/dsh-no-telemetry
+node verify/verify-web.mjs
+```
+
+No old apply script is needed; the custom verifier is committed here.
+
+Install the fork as a local DSH bundle:
+
+```bash
+dsh plugin --profile <profile> add ~/github/dsh-no-telemetry
+```
+
+Refresh only when a DSH update causes an incompatibility; see `AGENTS.md`.
