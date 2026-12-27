@@ -4,6 +4,8 @@ No Telemetry is a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-har
 
 Tested against DeepSeek Harness **0.2.2-rc.5** (Windows). Not affiliated with DeepSeek.
 
+Upstream source: [ScarletKc/dsh-no-telemetry](https://github.com/ScarletKc/dsh-no-telemetry).
+
 Package name: `@Kinsman4249/dsh-no-telemetry` (upstream package `dsh-no-telemetry`).
 
 ## Changes in this fork
