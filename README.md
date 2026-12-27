@@ -6,6 +6,14 @@ Tested against DeepSeek Harness **0.2.2-rc.5** (Windows). Not affiliated with De
 
 Package name: `@Kinsman4249/dsh-no-telemetry` (upstream package `dsh-no-telemetry`).
 
+## Changes in this fork
+
+- Package renamed to `@Kinsman4249/dsh-no-telemetry`; bundle row, host export name, metadata, and README install links updated.
+- README rewritten English-only in direct practical voice; README.zh.md removed.
+- Existing icon.svg wired through package.json icon metadata.
+- Local change: `verify/verify-web.mjs` boots a DSH CLI instead of the Electron Desktop binary.
+- Release history and tags are in [CHANGELOG.md](CHANGELOG.md).
+
 ## What stock DSH sends
 
 All of these are on by default. I confirmed each one by reading the source shipped in `app.asar` and capturing traffic.
