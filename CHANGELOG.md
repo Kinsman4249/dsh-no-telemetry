@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
+### Added
+
+- Added a "Changes in this fork" section to README.md highlighting the package rename, English-only rewrite, icon wiring, local verifier change, and release history.
+- Added template scaffolding: `.github/workflows/release.yml` (bundles `.tar.gz` and `.zip` release assets), `lint-ascii.yml`, issue templates, PR template, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `SECURITY.md`.
+
 ## [0.2.0] - 2026-12-27
 
 ### Changed
