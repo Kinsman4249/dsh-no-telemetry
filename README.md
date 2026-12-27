@@ -81,11 +81,20 @@ From `verify/run.ps1` on 0.2.2-rc.5:
 
 ## Install
 
-1. In DeepSeek Harness open **Plugins** -> **Add plugin**, paste `https://github.com/Kinsman4249/dsh-no-telemetry` and install.
+### Direct from GitHub (no clone needed)
+
+1. In DeepSeek Harness open **Plugins** -> **Add plugin**, paste `https://github.com/Kinsman4249/dsh-no-telemetry.git` and install.
 2. Fully quit and restart DeepSeek Harness.
 3. Optional but recommended: also leave **Settings -> General -> Upload Session Log** off. If you ever remove this bundle, the shipped uploader comes back, and with the toggle on it would backfill your old sessions.
 
-CLI (headless or custom profiles): `dsh plugin --profile <name> add github:Kinsman4249/dsh-no-telemetry`
+CLI (headless or custom profiles): `dsh plugin --profile <profile> add git+https://github.com/Kinsman4249/dsh-no-telemetry.git` or `github:Kinsman4249/dsh-no-telemetry`.
+
+### From a local clone
+
+```bash
+git clone https://github.com/Kinsman4249/dsh-no-telemetry.git <path-to-repo>
+dsh plugin --profile <profile> add <path-to-repo>
+```
 
 ## Verify it yourself
 
@@ -124,7 +133,7 @@ This repo is the Kinsman4249 fork of `ScarletKc/dsh-no-telemetry`. `origin` is t
 Local change: `verify/verify-web.mjs` is the custom verifier that boots a DSH CLI instead of the Electron Desktop binary. Run it after installing the plugin in the live profile:
 
 ```bash
-cd ~/github/dsh-no-telemetry
+cd <path-to-repo>
 node verify/verify-web.mjs
 ```
 
@@ -133,7 +142,8 @@ No old apply script is needed; the custom verifier is committed here.
 Install the fork as a local DSH bundle:
 
 ```bash
-dsh plugin --profile <profile> add ~/github/dsh-no-telemetry
+git clone https://github.com/Kinsman4249/dsh-no-telemetry.git <path-to-repo>
+dsh plugin --profile <profile> add <path-to-repo>
 ```
 
 Refresh only when a DSH update causes an incompatibility; see `AGENTS.md`.
