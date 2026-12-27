@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
+### Changed
+
+- Renamed the package to `@Kinsman4249/dsh-no-telemetry`; updated the bundle row, host export name, package metadata, and README install links.
+- Rewrote README.md in English-only direct voice and removed README.zh.md.
+- Wired the existing icon.svg into package.json icon metadata.
+
 ## [0.1.1] - 2026-12-27
 
 ### Changed
