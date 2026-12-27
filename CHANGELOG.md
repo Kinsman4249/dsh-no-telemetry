@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-27
+
+### Changed
+
+- Added a `## Pinning for cybersecurity` note to README.md explaining that upstream fork ScarletKc/dsh-no-telemetry commit 5e77b4c (package 0.1.0) is pinned for cybersecurity reasons and the automated tooling chain checks downloaded upstream code.
+- Genericized README install and verification directions with direct GitHub and local-clone options using `<profile>` and `<path-to-repo>` placeholders.
+
 ## [0.3.2] - 2026-12-27
 
 ### Changed
