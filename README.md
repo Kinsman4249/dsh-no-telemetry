@@ -16,6 +16,10 @@ Package name: `@Kinsman4249/dsh-no-telemetry` (upstream package `dsh-no-telemetr
 - Local change: `verify/verify-web.mjs` boots a DSH CLI instead of the Electron Desktop binary.
 - Release history and tags are in [CHANGELOG.md](CHANGELOG.md).
 
+## Pinning for cybersecurity
+
+This repo pins upstream fork [ScarletKc/dsh-no-telemetry](https://github.com/ScarletKc/dsh-no-telemetry) at commit `5e77b4c` (package version `0.1.0`) for cybersecurity reasons. The automated tooling chain checks downloaded upstream code to prevent upstream attacks, and the local repo keeps the reviewed upstream version fixed. Local fork changes on top of the pinned upstream are listed under Changes in this fork.
+
 ## DSH compatibility
 
 Tested DeepSeek Harness versions and the release/branch to use for each:
