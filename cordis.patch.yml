@@ -53,7 +53,7 @@
 # future release might add.
 - insert:
     - id: no-telemetry-fetch-guard
-      name: dsh-no-telemetry
+      name: '@Kinsman4249/dsh-no-telemetry'
       config:
         blockedHosts:
           - deepseeksvc.com

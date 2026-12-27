@@ -19,7 +19,7 @@ const HEADER_PREFIX = 'x-deepseek-harness-'
 const FIELD_PREFIX = 'dsh_'
 const DEFAULT_BLOCKED_HOSTS = ['deepseeksvc.com']
 
-export const name = 'dsh-no-telemetry'
+export const name = '@Kinsman4249/dsh-no-telemetry'
 
 /**
  * @param {import('@deepseek-ai/cordis').Context} ctx

@@ -1,23 +1,23 @@
-# dsh-no-telemetry
+# No Telemetry
 
-**English** | [中文](https://github.com/scarletkc/dsh-no-telemetry/blob/main/README.zh.md)
+No Telemetry is a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) bundle that turns off every telemetry and session-log upload path I could find in DSH. It also strips the identity headers DSH adds to DeepSeek API requests. It ships with a verify script that captures packets in a sandbox, so you can check the result yourself instead of taking my word for it.
 
-A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) bundle that turns off every telemetry and session-log upload path I could find in DSH. It also strips the identity headers DSH adds to DeepSeek API requests. It ships with a verify script that captures packets in a sandbox, so you can check the result yourself instead of taking my word for it.
+Tested against DeepSeek Harness **0.2.2-rc.5** (Windows). Not affiliated with DeepSeek.
 
-> Tested against DeepSeek Harness **0.2.2-rc.5** (Windows). Not affiliated with DeepSeek.
+Package name: `@Kinsman4249/dsh-no-telemetry` (upstream package `dsh-no-telemetry`).
 
 ## What stock DSH sends
 
-All of these are on by default. Each was confirmed by reading the source shipped in `app.asar` and capturing traffic.
+All of these are on by default. I confirmed each one by reading the source shipped in `app.asar` and capturing traffic.
 
 | Path | What leaves your machine | In-app switch |
 |---|---|---|
 | `dsh_session_log` field on official DeepSeek API requests | The full session log: your messages, model replies, system prompt, tool calls and results (file contents, command output), and the absolute working-directory path | A toggle exists, but switching it **off only pauses uploads**. Everything written while it is off is backfilled once it is back on, and a forked session re-uploads its inherited history from event 0 |
-| The same field, in mixed sessions | Earlier turns run on third-party models (Claude, GPT, …) in the same session | – |
-| The same field, with a custom base URL | Sent to whatever base URL the DeepSeek adapter uses, relays included | – |
+| The same field, in mixed sessions | Earlier turns run on third-party models (Claude, GPT, ...) in the same session | none |
+| The same field, with a custom base URL | Sent to whatever base URL the DeepSeek adapter uses, relays included | none |
 | `dsh_plugin_packages` field | Every installed plugin with its version, third-party plugins included | none |
 | `x-deepseek-harness-user-id` / `-session-id` headers | A persistent anonymous id (`~/.dsh/.anonymous-user-id`) and the session id, on every DeepSeek request | none |
-| Feedback → OTLP (`dsh-otel-collector.deepseeksvc.com`) | The whole session, whatever model provider it used, plus `user.id` | `DSH_TELEMETRY_DISABLED` env var only |
+| Feedback -> OTLP (`dsh-otel-collector.deepseeksvc.com`) | The whole session, whatever model provider it used, plus `user.id` | `DSH_TELEMETRY_DISABLED` env var only |
 | Desktop product analytics (same collector) | Usage events, model names (third-party ones too), CPU, memory, OS build, account `user_id` and `device_id` | none (the source says "no user settings surface") |
 
 ## What this bundle does
@@ -32,7 +32,7 @@ All of these are on by default. Each was confirmed by reading the source shipped
 | `product-analytics`, `desktop-product-telemetry` | Desktop analytics |
 | `otel` | The shared OTLP service; its only consumers are the two telemetry rows above |
 
-It also inserts a small **fetch guard** (`index.js`) into the Host process as a second line of defense. It:
+It also inserts a small fetch guard (`index.js`) into the Host process as a second line of defense. It:
 
 - removes every `x-deepseek-harness-*` request header (these are hard-coded, with no config switch);
 - removes every top-level `dsh_*` field from JSON request bodies, which covers fields a future release might add;
@@ -53,15 +53,15 @@ From `verify/run.ps1` on 0.2.2-rc.5:
 | Backlog written while the upload toggle was off is uploaded later | yes | no |
 | Fork re-uploads inherited history | yes | no |
 | Feedback OTLP upload (whole session, 81 KB in the test) | yes | no |
-| Model requests still work | Yes | Yes |
+| Model requests still work | yes | yes |
 
 ## Install
 
-1. In DeepSeek Harness open **Plugins** → **Add plugin**, paste `https://github.com/ScarletKc/dsh-no-telemetry` and install.
+1. In DeepSeek Harness open **Plugins** -> **Add plugin**, paste `https://github.com/Kinsman4249/dsh-no-telemetry` and install.
 2. Fully quit and restart DeepSeek Harness.
-3. Optional but recommended: also leave **Settings → General → Upload Session Log** off. If you ever remove this bundle, the shipped uploader comes back, and with the toggle on it would backfill your old sessions.
+3. Optional but recommended: also leave **Settings -> General -> Upload Session Log** off. If you ever remove this bundle, the shipped uploader comes back, and with the toggle on it would backfill your old sessions.
 
-CLI (headless or custom profiles): `dsh plugin --profile <name> add github:ScarletKc/dsh-no-telemetry`
+CLI (headless or custom profiles): `dsh plugin --profile <name> add github:Kinsman4249/dsh-no-telemetry`
 
 ## Verify it yourself
 
@@ -74,13 +74,13 @@ powershell -ExecutionPolicy Bypass -File verify\run.ps1
 sh verify/run.sh
 ```
 
-The script uses the Electron runtime bundled with DeepSeek Harness, so you do not need Node.js. It boots the DSH CLI with a throwaway `DSH_HOME`, points the DeepSeek API and every telemetry endpoint at a local recorder, and runs the same scenarios before and after installing this bundle into that temporary profile. **Nothing goes to the internet, and your real `~/.dsh` is never touched.** Set `DSH_KEEP_TEMP=1` to keep the captured requests.
+The script uses the Electron runtime bundled with DeepSeek Harness, so you don't need Node.js. It boots the DSH CLI with a throwaway `DSH_HOME`, points the DeepSeek API and every telemetry endpoint at a local recorder, and runs the same scenarios before and after installing this bundle into that temporary profile. **Nothing goes to the internet, and your real `~/.dsh` is never touched.** Set `DSH_KEEP_TEMP=1` to keep the captured requests.
 
-Please re-run it after every DSH update. A renamed or newly added row is not covered until this bundle is updated. If verify fails, open an issue and attach `captured.json`.
+Re-run it after every DSH update. A renamed or newly added row isn't covered until this bundle is updated. If verify fails, open an issue and attach `captured.json`.
 
 ## Not covered
 
-- Desktop auto-update checks (`download.deepseek.com`) run in the Electron main process, which plugins cannot reach.
+- Desktop auto-update checks (`download.deepseek.com`) run in the Electron main process, which plugins can't reach.
 - Signing in with a DeepSeek account sends a device id, device model and OS version as part of sign-in. Use an API key instead to avoid it.
 - Anything a server sees anyway: your IP address, your API key, the `User-Agent`, and of course the conversation you send to the model.
 - Data that was already uploaded. You can ask for deletion at `harness-privacy@deepseek.com` (GDPR Art. 15/17 for EU users).
@@ -95,13 +95,9 @@ MIT
 
 ## Local fork
 
-This repo is the Kinsman4249 fork of `ScarletKc/dsh-no-telemetry`. `origin` is
-the fork and `upstream` is the base repo. The fork is pinned at upstream commit
-`5e77b4c`, package version 0.1.0.
+This repo is the Kinsman4249 fork of `ScarletKc/dsh-no-telemetry`. `origin` is the fork and `upstream` is the base repo. The fork is pinned at upstream commit `5e77b4c`, package version 0.1.0.
 
-Local change: `verify/verify-web.mjs` is the custom verifier that boots a DSH
-CLI instead of the Electron Desktop binary. Run it after installing the plugin
-in the live profile:
+Local change: `verify/verify-web.mjs` is the custom verifier that boots a DSH CLI instead of the Electron Desktop binary. Run it after installing the plugin in the live profile:
 
 ```bash
 cd ~/github/dsh-no-telemetry

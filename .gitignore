@@ -2,3 +2,4 @@ node_modules/
 captured.json
 *.log
 .DS_Store
+handoff.md

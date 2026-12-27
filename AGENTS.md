@@ -2,6 +2,7 @@
 
 dsh-no-telemetry is a fork of ScarletKc/dsh-no-telemetry. `origin` is the
 Kinsman4249 fork, `upstream` is ScarletKc/dsh-no-telemetry.
+The local package name is `@Kinsman4249/dsh-no-telemetry`.
 
 Pinned upstream: main, `5e77b4c2f48616c4f66089bf0db1e9e91b64a3e6`, package
 version 0.1.0. Local changes: custom `verify/verify-web.mjs`.

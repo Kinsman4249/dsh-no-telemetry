@@ -1,5 +1,5 @@
 {
-  "name": "dsh-no-telemetry",
+  "name": "@Kinsman4249/dsh-no-telemetry",
   "version": "0.1.0",
   "description": "Turns off every telemetry and session-log upload path in DeepSeek Harness, and strips identifying headers from DeepSeek API requests.",
   "type": "module",
@@ -7,8 +7,13 @@
   "author": "ScarletKc",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ScarletKc/dsh-no-telemetry.git"
+    "url": "https://github.com/Kinsman4249/dsh-no-telemetry.git"
   },
+  "homepage": "https://github.com/Kinsman4249/dsh-no-telemetry#readme",
+  "bugs": {
+    "url": "https://github.com/Kinsman4249/dsh-no-telemetry/issues"
+  },
+  "icon": "./icon.svg",
   "keywords": ["deepseek-harness", "dsh", "dsh-bundle", "privacy", "telemetry"],
   "exports": {
     ".": "./index.js",
@@ -21,7 +26,6 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
-    "README.zh.md",
     "LICENSE"
   ],
   "dsh": {
