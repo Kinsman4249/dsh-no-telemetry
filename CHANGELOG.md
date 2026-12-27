@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-27
+
 ### Changed
 
 - Ignored macOS `.DS_Store` metadata in `.gitignore`; documentation and

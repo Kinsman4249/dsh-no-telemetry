@@ -53,7 +53,7 @@ From `verify/run.ps1` on 0.2.2-rc.5:
 | Backlog written while the upload toggle was off is uploaded later | yes | no |
 | Fork re-uploads inherited history | yes | no |
 | Feedback OTLP upload (whole session, 81 KB in the test) | yes | no |
-| Model requests still work | ✔ | ✔ |
+| Model requests still work | Yes | Yes |
 
 ## Install
 
