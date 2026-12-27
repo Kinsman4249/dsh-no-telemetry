@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Ignored macOS `.DS_Store` metadata in `.gitignore`; documentation and
+  verification notes remain current for DSH 0.4.0-rc.1.
+
 ## [0.1.0-local.1] - 2026-12-25
 
 ### Added
