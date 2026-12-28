@@ -2,7 +2,7 @@
 
 No Telemetry is a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) bundle that turns off every telemetry and session-log upload path I could find in DSH. It also strips the identity headers DSH adds to DeepSeek API requests. It ships with a verify script that captures packets in a sandbox, so you can check the result yourself instead of taking my word for it.
 
-Tested against DeepSeek Harness **0.2.2-rc.5** (Windows). Not affiliated with DeepSeek.
+Personally tested on DeepSeek Harness **0.3.0-rc.5** (macOS desktop and Linux web) and **0.4.0-rc.1** (macOS desktop). Not affiliated with DeepSeek.
 
 Upstream source: [ScarletKc/dsh-no-telemetry](https://github.com/ScarletKc/dsh-no-telemetry).
 
@@ -26,9 +26,8 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.1` | `main`, release `v0.3.0` (package `0.1.0`) | `verify-web.mjs` passed all six checks; live profile rows disabled and fetch guard active |
-| `0.3.0-rc.5` | `main`, release `v0.3.0` (package `0.1.0`) | Triple packet-capture verification passed all six checks |
-| `0.2.2-rc.5` (Windows) | `main`, release `v0.3.0` (package `0.1.0`) | Tested per README and `verify/run.ps1` |
+| `0.4.0-rc.1` | `main`, release `v0.3.0` (package `0.1.0`) | macOS desktop: `verify-web.mjs` passed all six checks; live profile rows disabled and fetch guard active |
+| `0.3.0-rc.5` | `main`, release `v0.3.0` (package `0.1.0`) | macOS desktop: triple packet-capture verification passed all six checks; Linux web: `verify-web.mjs` passed all six checks |
 
 ## What stock DSH sends
 
@@ -68,16 +67,7 @@ The settings page only edits a row's `config`, never its `disabled` flag, so no 
 
 ## Verified result
 
-From `verify/run.ps1` on 0.2.2-rc.5:
-
-| Check | Stock DSH | With this bundle |
-|---|---|---|
-| `dsh_*` request fields | `dsh_plugin_packages`, `dsh_session_log` | none |
-| `x-deepseek-harness-*` headers | `-session-id`, `-user-id` | none |
-| Backlog written while the upload toggle was off is uploaded later | yes | no |
-| Fork re-uploads inherited history | yes | no |
-| Feedback OTLP upload (whole session, 81 KB in the test) | yes | no |
-| Model requests still work | yes | yes |
+Personal testing with `verify/verify-web.mjs` passed all six checks on DSH 0.3.0-rc.5 (macOS desktop and Linux web) and DSH 0.4.0-rc.1 (macOS desktop). On 0.3.0-rc.5 macOS, three packet-capture runs passed all six checks; stock DSH reproduced plugin inventory, identity headers, and feedback OTLP. On 0.4.0-rc.1, the live profile showed all seven telemetry rows disabled and the fetch guard active.
 
 ## Install
 
@@ -98,16 +88,11 @@ dsh plugin --profile <profile> add <path-to-repo>
 
 ## Verify it yourself
 
-```powershell
-# Windows
-powershell -ExecutionPolicy Bypass -File verify\run.ps1
-```
 ```sh
-# macOS (paths not yet tested; set DSH_APP_RESOURCES if needed)
-sh verify/run.sh
+node verify/verify-web.mjs
 ```
 
-The script uses the Electron runtime bundled with DeepSeek Harness, so you don't need Node.js. It boots the DSH CLI with a throwaway `DSH_HOME`, points the DeepSeek API and every telemetry endpoint at a local recorder, and runs the same scenarios before and after installing this bundle into that temporary profile. **Nothing goes to the internet, and your real `~/.dsh` is never touched.** Set `DSH_KEEP_TEMP=1` to keep the captured requests.
+The fork verifier boots the DSH CLI with a throwaway `DSH_HOME`, points the DeepSeek API and every telemetry endpoint at a local recorder, and runs the same scenarios before and after installing this bundle into that temporary profile. **Nothing goes to the internet, and your real `~/.dsh` is never touched.** Set `DSH_KEEP_TEMP=1` to keep captured requests. Override `DSH_BIN`, `DSH_PROFILE`, or `DSH_NO_TELEMETRY_DIR` when your install paths differ.
 
 Re-run it after every DSH update. A renamed or newly added row isn't covered until this bundle is updated. If verify fails, open an issue and attach `captured.json`.
 
