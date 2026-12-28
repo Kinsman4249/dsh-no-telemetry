@@ -26,8 +26,8 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.1` | `main`, release `v0.3.0` (package `0.1.0`) | macOS desktop: `verify-web.mjs` passed all six checks; live profile rows disabled and fetch guard active |
-| `0.3.0-rc.5` | `main`, release `v0.3.0` (package `0.1.0`) | macOS desktop: triple packet-capture verification passed all six checks; Linux web: `verify-web.mjs` passed all six checks |
+| `0.4.0-rc.1` | `main`, release `v0.3.4` (package `0.1.0`) | macOS desktop: `verify-web.mjs` passed all six checks; live profile rows disabled and fetch guard active |
+| `0.3.0-rc.5` | `main`, release `v0.3.4` (package `0.1.0`) | macOS desktop: triple packet-capture verification passed all six checks; Linux web: `verify-web.mjs` passed all six checks |
 
 ## What stock DSH sends
 
