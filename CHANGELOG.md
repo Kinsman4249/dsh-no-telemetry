@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-29
+
+### Changed
+
+- Regression-tested on DSH 0.4.0-rc.2 macOS desktop on 2026-12-29: telemetry audit found the same seven rows, `verify-web.mjs` passed 6/6, and the README compatibility table gained the rc.2 row.
+
 ## [0.3.6] - 2026-12-28
 
 ## [0.3.5] - 2026-12-27
