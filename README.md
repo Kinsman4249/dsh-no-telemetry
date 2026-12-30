@@ -2,7 +2,7 @@
 
 No Telemetry is a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) bundle that turns off every telemetry and session-log upload path I could find in DSH. It also strips the identity headers DSH adds to DeepSeek API requests. It ships with a verify script that captures packets in a sandbox, so you can check the result yourself instead of taking my word for it.
 
-Personally tested on DeepSeek Harness **0.3.0-rc.5** (macOS desktop and Linux web) and **0.4.0-rc.1** (macOS desktop). Not affiliated with DeepSeek.
+Personally tested on DeepSeek Harness **0.3.0-rc.5** (macOS desktop and Linux web), **0.4.0-rc.1**, and **0.4.0-rc.2** (macOS desktop). Not affiliated with DeepSeek.
 
 Upstream source: [ScarletKc/dsh-no-telemetry](https://github.com/ScarletKc/dsh-no-telemetry).
 
@@ -26,6 +26,7 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
+| `0.4.0-rc.2` | `main` (package `0.1.0`) | macOS desktop 2026-12-29: `verify-web.mjs` passed all six checks; live profile seven telemetry rows disabled and fetch guard active; row active |
 | `0.4.0-rc.1` | `main`, release `v0.3.5` (package `0.1.0`) | macOS desktop: `verify-web.mjs` passed all six checks; live profile rows disabled and fetch guard active |
 | `0.3.0-rc.5` | `main`, release `v0.3.5` (package `0.1.0`) | macOS desktop: triple packet-capture verification passed all six checks; Linux web: `verify-web.mjs` passed all six checks |
 
@@ -67,7 +68,7 @@ The settings page only edits a row's `config`, never its `disabled` flag, so no 
 
 ## Verified result
 
-Personal testing with `verify/verify-web.mjs` passed all six checks on DSH 0.3.0-rc.5 (macOS desktop and Linux web) and DSH 0.4.0-rc.1 (macOS desktop). On 0.3.0-rc.5 macOS, three packet-capture runs passed all six checks; stock DSH reproduced plugin inventory, identity headers, and feedback OTLP. On 0.4.0-rc.1, the live profile showed all seven telemetry rows disabled and the fetch guard active.
+Personal testing with `verify/verify-web.mjs` passed all six checks on DSH 0.3.0-rc.5 (macOS desktop and Linux web) and DSH 0.4.0-rc.1/0.4.0-rc.2 (macOS desktop). On 0.3.0-rc.5 macOS, three packet-capture runs passed all six checks; stock DSH reproduced plugin inventory, identity headers, and feedback OTLP. On 0.4.0-rc.1 and 0.4.0-rc.2, the live profile showed all seven telemetry rows disabled and the fetch guard active.
 
 ## Install
 
