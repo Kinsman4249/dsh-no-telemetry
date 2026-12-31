@@ -18,7 +18,7 @@ Package name: `@Kinsman4249/dsh-no-telemetry` (upstream package `dsh-no-telemetr
 
 ## Pinning for cybersecurity
 
-This repo pins upstream fork [ScarletKc/dsh-no-telemetry](https://github.com/ScarletKc/dsh-no-telemetry) at commit `5e77b4c` (package version `0.1.0`) for cybersecurity reasons. The automated tooling chain checks downloaded upstream code to prevent upstream attacks, and the local repo keeps the reviewed upstream version fixed. Local fork changes on top of the pinned upstream are listed under Changes in this fork.
+This repo pins upstream fork [ScarletKc/dsh-no-telemetry](https://github.com/ScarletKc/dsh-no-telemetry) at commit `5e77b4c` (upstream package version `0.1.0`) for cybersecurity reasons. The automated tooling chain checks downloaded upstream code to prevent upstream attacks, and the local repo keeps the reviewed upstream version fixed. Local fork changes on top of the pinned upstream are listed under Changes in this fork.
 
 ## DSH compatibility
 
@@ -26,7 +26,7 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.2` | `main` (package `0.1.0`) | macOS desktop 2026-12-29: `verify-web.mjs` passed all six checks; live profile seven telemetry rows disabled and fetch guard active; row active |
+| `0.4.0-rc.2` | `main`, release `v0.3.7` (package `0.3.7`) | macOS desktop 2026-12-29: `verify-web.mjs` passed all six checks; live profile seven telemetry rows disabled and fetch guard active; row active |
 | `0.4.0-rc.1` | `main`, release `v0.3.5` (package `0.1.0`) | macOS desktop: `verify-web.mjs` passed all six checks; live profile rows disabled and fetch guard active |
 | `0.3.0-rc.5` | `main`, release `v0.3.5` (package `0.1.0`) | macOS desktop: triple packet-capture verification passed all six checks; Linux web: `verify-web.mjs` passed all six checks |
 
@@ -114,7 +114,7 @@ MIT
 
 ## Local fork
 
-This repo is the Kinsman4249 fork of `ScarletKc/dsh-no-telemetry`. `origin` is the fork and `upstream` is the base repo. The fork is pinned at upstream commit `5e77b4c`, package version 0.1.0.
+This repo is the Kinsman4249 fork of `ScarletKc/dsh-no-telemetry`. `origin` is the fork and `upstream` is the base repo. The fork is pinned at upstream commit `5e77b4c`, upstream package version 0.1.0.
 
 Local change: `verify/verify-web.mjs` is the custom verifier that boots a DSH CLI instead of the Electron Desktop binary. Run it after installing the plugin in the live profile:
 
