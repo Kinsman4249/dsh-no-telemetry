@@ -1,6 +1,6 @@
 {
   "name": "@Kinsman4249/dsh-no-telemetry",
-"version": "0.3.7",
+  "version": "0.3.7",
   "description": "Turns off every telemetry and session-log upload path in DeepSeek Harness, and strips identifying headers from DeepSeek API requests.",
   "type": "module",
   "license": "MIT",
